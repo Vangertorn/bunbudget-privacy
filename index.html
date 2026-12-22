@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunBudget — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f2933;
+    --muted: #5f6b7a;
+    --accent: #3b6fd8;
+    --rule: #e3e7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b2333;
+      --text: #e6e9ef;
+      --muted: #9ca3af;
+      --accent: #8fb0f5;
+      --rule: #2f3a4f;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  a { color: var(--accent); }
+  .updated { color: var(--muted); margin: 0 0 24px; }
+  .summary {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+  .langs a { text-decoration: none; }
+  .langs a[aria-current="page"] { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: December 22, 2026</p>
+<p>This Privacy Policy describes how the BunBudget application (the "Application") handles Your information and explains Your privacy rights.</p>
+<p class="summary"><strong>In short:</strong> Your finances are stored on Your Device. The Application has no accounts, no advertising and no analytics. Data leaves Your Device only in the cases described below: when You use AI receipt reading on the Advanced plan, receipt photos are sent through Our server to Anthropic to be read; while the Application is in testing, saved receipts are sent to Our storage to improve receipt reading; exchange rates are downloaded without any data about You; purchases and updates go through Google Play. We never sell Your data.</p>
+<h2>Interpretation and Definitions</h2>
+<p>Words with capitalized initial letters have the meanings defined below. The definitions apply in both singular and plural.</p>
+<ul>
+  <li><strong>Application</strong> refers to BunBudget: Expense Tracker, the mobile application for Android.</li>
+  <li><strong>Developer</strong> (referred to as "We", "Us" or "Our") refers to Konstantsin Yankin, the individual developer of the Application, based in Poland.</li>
+  <li><strong>Device</strong> means the phone or tablet on which You install and use the Application.</li>
+  <li><strong>Personal Data</strong> is any information that relates to an identified or identifiable individual.</li>
+  <li><strong>You</strong> means the individual using the Application.</li>
+</ul>
+<h2>Information We Collect</h2>
+<p>The Application does not create user accounts and does not contain advertising, analytics, crash reporting or tracking technologies. It does not use cookies. It connects to the Internet only for the purposes described in this policy.</p>
+<h3>Data You enter in the Application</h3>
+<p>To provide its features, the Application stores the following locally on Your Device:</p>
+<ul>
+  <li>accounts, their currencies and balances;</li>
+  <li>expenses, income and transfers with their amounts, dates, notes, categories and payment method (card or cash);</li>
+  <li>categories, places where You spend, products and brands;</li>
+  <li>receipts: photos of receipts and the items read from them;</li>
+  <li>budgets, regular payments, savings goals and debts;</li>
+  <li>exchange rates, app settings and the hints You have viewed;</li>
+  <li>Your subscription plan as reported by Google Play and the number of AI receipts used this month.</li>
+</ul>
+<p>This information stays on Your Device unless You use one of the features described in "How Your Data Can Leave Your Device". We have no access to it.</p>
+<h3>Receipt photos and other pictures</h3>
+<p>You can photograph a receipt with the document scanner, choose an image with the system photo picker, or share a photo or PDF to the Application from another app. The document scanner is provided by Google Play services and works on Your Device; the Application only receives the scanned pages. The Application does not request access to Your whole photo library or to the camera. Pictures You pick for places are stored on Your Device in the same way.</p>
+<p>By default a receipt is read on Your Device. The recognition models are downloaded from Google Play the first time You read a receipt; this download contains no data about You.</p>
+<h2>AI Receipt Reading</h2>
+<p>On the Advanced plan, the Application first sends a receipt to be read by artificial intelligence. When You add a receipt, the Application sends to Our server, which runs on Cloudflare Workers:</p>
+<ul>
+  <li>the photos of the receipt;</li>
+  <li>the language of the Application;</li>
+  <li>the names of Your expense categories, and of up to 500 brands and 200 products from Your lists, so that the result uses Your names;</li>
+  <li>the purchase token of Your subscription, which Our server checks with Google Play.</li>
+</ul>
+<p>Our server passes the photos and the names to Anthropic, whose Claude model reads the receipt, and returns the result to Your Device. Anthropic processes this data under its <a href="https://www.anthropic.com/legal/privacy">commercial terms and privacy policy</a> and does not use it to train its models. Our server does not store the photos or the result. To count the monthly limit, it keeps a one-way hash of the purchase token together with the number of receipts read this month; this counter is deleted automatically after 40 days. Cloudflare processes the requests under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
+<p>A receipt may contain information such as the store, the date and the last digits of a payment card. If You do not want a receipt to be read by AI, add it on a plan without AI or enter the items manually.</p>
+<h2>Receipts Sent During Testing</h2>
+<p>While the Application is in testing on Google Play, We collect saved receipts to check and improve receipt reading. When You save a receipt, the Application sends to Our storage on Cloudflare R2 the photos of the receipt, the text and items read from it, and the items, store, date, currency and total as You saved them. This data does not include Your name, account, device identifiers or any other data from the Application, and it is not linked to You.</p>
+<p>We use these receipts only to test and improve receipt reading in the Application, keep them no longer than 12 months after they were sent, and do not share them with anyone. This collection stops before the Application is released to everyone, and this policy will be updated at that time.</p>
+<h2>Exchange Rates</h2>
+<p>To convert between currencies, the Application downloads current exchange rates from the free Currency API, which is served by Cloudflare Pages and jsDelivr. The request contains no data about You; as with any Internet request, these services can see Your IP address.</p>
+<h2>Subscriptions</h2>
+<p>The Application can be used for free. Optional subscription plans are paid through Google Play Billing; the payment is processed by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. We do not receive Your payment card details.</p>
+<p>To show Your plan, the Application asks Google Play on Your Device which subscriptions belong to Your Google account and keeps the result on Your Device. As for any app on Google Play, Google provides Us with information about purchases, such as the order number, the product, the price and the country, which We use only for accounting, refunds and support. You can view, change and cancel subscriptions in Google Play at any time. When a subscription ends, nothing is taken away: Your data stays on Your Device.</p>
+<h2>Application Updates</h2>
+<p>The Application uses Google Play to check whether a newer version is available and, with Your consent, to download and install it. This check is performed by Google Play under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; We do not receive any data from it.</p>
+<h2>App Lock</h2>
+<p>If You turn on the app lock, the Application asks Android to confirm Your identity with Your Device's screen lock: fingerprint, face, PIN, pattern or password. The check is performed by Android; the Application never receives Your biometric data or screen lock.</p>
+<h2>Contacting Us by Email</h2>
+<p>The Application lets You write to Us by email: it opens Your email app with Our address and a prepared subject. Nothing is sent until You send the letter Yourself. When You send a letter, We receive Your email address, the content of the letter and any attachments. We use them only to reply to You, keep them as long as needed to answer You and handle follow-up questions, and delete them on Your request.</p>
+<h2>How Your Data Can Leave Your Device</h2>
+<p>Data leaves Your Device only in the following cases:</p>
+<ul>
+  <li><strong>AI receipt reading</strong> on the Advanced plan, as described above.</li>
+  <li><strong>Receipts sent during testing</strong>, as described above.</li>
+  <li><strong>Backups and export.</strong> You can save a backup or export Your operations to CSV, and turn on automatic backups to a folder You choose. The file goes only to the place You select; if that is a cloud storage service, the file is stored there under that service's terms.</li>
+  <li><strong>Sharing and email.</strong> Content You share through the Android share menu goes only to the app or person You select. A letter You send to Us is described above.</li>
+  <li><strong>Android system backup.</strong> If Android backup is enabled on Your Device, Android may include the Application's data in Your device backup stored in Your Google Account and transfer it to a new device. This backup is performed by Google, not by Us, and You can turn it off in Your Device settings.</li>
+  <li><strong>Google Play.</strong> Purchases, update checks, the download of recognition models and the document scanner, as described above.</li>
+</ul>
+<h2>Use of Your Data</h2>
+<p>The data is used only to provide the Application's features: keeping Your records, reading receipts, calculating reports, budgets and balances, and, during testing, improving receipt reading. We do not use any data for advertising, profiling or any other purpose.</p>
+<h2>Sharing of Your Data</h2>
+<p>We do not sell, rent or trade Your data. Receipt photos for AI reading are processed by Anthropic and Cloudflare as described above. We do not share data with anyone else.</p>
+<h2>Retention and Deletion of Your Data</h2>
+<p>Your data stays on Your Device for as long as You keep it there. You can delete it at any time by deleting records in the Application, by clearing the Application's data in Your Device settings, or by uninstalling the Application. AI requests are not stored by Us; the hashed subscription counter is deleted after 40 days. Receipts sent during testing are deleted no later than 12 months after they were sent. Letters You sent to Us are kept as described in "Contacting Us by Email".</p>
+<h2>Security of Your Data</h2>
+<p>Your data is stored in the Application's private storage on Your Device, which other apps cannot access, and You can protect the Application with the app lock. All data sent over the Internet is transferred over encrypted connections (HTTPS).</p>
+<h2>Your Rights</h2>
+<p>Under the General Data Protection Regulation (GDPR) You have the right to access the Personal Data We hold about You, to have it corrected or deleted, to restrict or object to its processing, and to lodge a complaint with a supervisory authority; in Poland this is the President of the Personal Data Protection Office (UODO). We process letters on the basis of Our legitimate interest in answering You, AI receipt reading to perform the service You chose, and receipts sent during testing on the basis of Our legitimate interest in making receipt reading work correctly. Because receipts sent during testing are not linked to You, to have one deleted, write to Us with the date, store and total of the receipt. To exercise Your rights, contact Us using the details below. All other data is under Your full control in the Application.</p>
+<h2>Children's Privacy</h2>
+<p>The Application is not directed to anyone under the age of 16. We do not knowingly collect Personal Data from children.</p>
+<h2>Links to Other Websites</h2>
+<p>The Application contains a link to the Developer's LinkedIn page, an option to write to Us by email, a "Rate the app" option that opens the Application's page on Google Play, a link to manage subscriptions in Google Play, and a link to this policy. These open in other apps that are not operated by Us. We are not responsible for the content or privacy practices of third-party sites or services.</p>
+<h2>Changes to this Privacy Policy</h2>
+<p>We may update this Privacy Policy from time to time. Changes are posted on this page and the "Last updated" date at the top is updated. If the Application starts collecting or sharing other data, this policy will be updated before that change takes effect.</p>
+<h2>Contact Us</h2>
+<p>If You have any questions about this Privacy Policy, You can contact Us by email: <a href="mailto:yankin.konstantin.dev@gmail.com">yankin.konstantin.dev@gmail.com</a></p>
+</main>
+</body>
+</html>
