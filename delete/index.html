@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunBudget — Delete Your Data</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f2933;
+    --muted: #5f6b7a;
+    --accent: #3b6fd8;
+    --rule: #e3e7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b2333;
+      --text: #e6e9ef;
+      --muted: #9ca3af;
+      --accent: #8fb0f5;
+      --rule: #2f3a4f;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  a { color: var(--accent); }
+  .updated { color: var(--muted); margin: 0 0 24px; }
+  .summary {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+  .langs a { text-decoration: none; }
+  .langs a[aria-current="page"] { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Delete Your Data in BunBudget</h1>
+<p class="updated">BunBudget: Expense Tracker · Developer: Konstantsin Yankin</p>
+<p>BunBudget has no accounts. Almost all of Your data is stored only on Your Device, and You can delete it Yourself. The only data We keep on Our side are receipts sent while the app is in testing and letters You sent Us.</p>
+<h2>Data on Your Device</h2>
+<p>Accounts, operations, receipts with their photos, budgets, regular payments, savings goals, debts and settings are stored only on Your Device. To delete them:</p>
+<ol>
+  <li>Delete individual records in the app, or</li>
+  <li>open Android <strong>Settings &gt; Apps &gt; BunBudget &gt; Storage</strong> and tap <strong>Clear storage</strong>, or</li>
+  <li>uninstall BunBudget.</li>
+</ol>
+<p>Backup and CSV files You saved Yourself are not deleted with the app: delete them where You saved them.</p>
+<h2>Receipts sent during testing and letters</h2>
+<p>To ask Us to delete them:</p>
+<ol>
+  <li>Write to <a href="mailto:yankin.konstantin.dev@gmail.com?subject=BunBudget%20data%20deletion">yankin.konstantin.dev@gmail.com</a> with the subject <strong>BunBudget data deletion</strong>.</li>
+  <li>For a receipt, give its date, store and total: receipts are not linked to You, so this is how We find them.</li>
+  <li>We delete the data within 30 days and reply to confirm.</li>
+</ol>
+<h2>What is deleted and what is kept</h2>
+<ul>
+  <li><strong>Receipts sent during testing</strong> (photos, items, store, date, currency, total): deleted on request; otherwise kept no longer than 12 months after they were sent.</li>
+  <li><strong>Letters You sent Us</strong>: deleted on request, together with Your email address.</li>
+  <li><strong>AI receipt reading</strong>: photos and results are not stored by Us. A one-way hash of Your subscription purchase token with the monthly receipt count is deleted automatically after 40 days.</li>
+  <li><strong>Purchases</strong>: order records are kept by Google Play under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, as required for accounting.</li>
+</ul>
+<p>More details are in the <a href="../">Privacy Policy</a>.</p>
+</main>
+</body>
+</html>
